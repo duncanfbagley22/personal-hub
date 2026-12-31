@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isOwner } from "@/lib/auth";
+import { getAccess } from "@/lib/auth";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -27,16 +27,18 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { level } = await getAccess(supabase);
+  const path = request.nextUrl.pathname;
 
-  const onLogin = request.nextUrl.pathname === "/login";
-  const allowed = isOwner(user?.id);
+  // The only page each level may visit; "ok" may visit everything else.
+  let target: string | null = null;
+  if (level === "signed-out" && path !== "/login") target = "/login";
+  if (level === "needs-code" && path !== "/mfa") target = "/mfa";
+  if (level === "ok" && (path === "/login" || path === "/mfa")) target = "/";
 
-  if (allowed === onLogin) {
+  if (target) {
     const redirectResponse = NextResponse.redirect(
-      new URL(allowed ? "/" : "/login", request.url),
+      new URL(target, request.url),
     );
     response.cookies
       .getAll()

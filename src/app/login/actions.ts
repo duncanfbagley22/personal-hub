@@ -21,7 +21,7 @@ export async function signIn(
     return { error: "Sign-in failed." };
   }
 
-  redirect("/");
+  redirect("/mfa");
 }
 
 export async function signOut() {

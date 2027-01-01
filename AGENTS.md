@@ -15,3 +15,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Personal Hub rules
+
+Start each session by reading `docs/PLAN.md` and `docs/HANDOFF.md`. End it by updating both.
+
+- Make one change at a time. Explain pros and cons first and wait for a yes.
+- Check in after each step.
+- Show database changes as SQL and get approval before running them. There is no test database.
+- Never commit secrets or `.env*` files. Use no Supabase secret (service role) key.
+- Every protected page and server action calls `requireOwner()` (`src/lib/auth.ts`).
+- Sign-out uses `scope: "local"`, so other apps stay signed in.
+- Deny by default. AI access stays off until deliberately enabled.
+- Say what you have not run or tested.

@@ -38,8 +38,8 @@ A hub for one user: one core with many front doors, growing into a customized ag
 | 3. Skeleton | Done |
 | 4. Sign-in (password plus authenticator, owner only) | Done |
 | 5. Module contract, registry, test cards | Done |
-| 6. Chore summary from corgi-butt | In progress |
-| 7. Finish the Ferb web app (run tests, walk through logging) | Not started |
+| 6. Chore summary from corgi-butt | Done |
+| 7. Finish the Ferb web app (run tests, walk through logging) | Next |
 | 8. Habit summary from Ferb | Not started |
 | 9. Home screen: brief, cards (attention first), search, phone install | Not started |
 | 10. Security check (signed out, wrong permissions) | Not started |
@@ -48,7 +48,7 @@ Phase 1 is done when you can sign in on phone and computer, see chore and habit 
 
 ### Step 6 changes
 
-1. corgi-butt: status rules in `src/utils/taskstatus-core.ts`. Written.
+1. corgi-butt: status rules in `src/utils/taskstatus-core.ts`. Done.
 2. corgi-butt: `GET /api/hub/summary`. Verify the bearer token, read tasks under row-level security, return the contract's summary.
 3. Hub: call it and replace the working test card.
 

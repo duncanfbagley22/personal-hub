@@ -10,7 +10,7 @@ Update at the end of every session.
 
 ## Next
 
-Step 6, change 2: explain pros and cons, then add `GET /api/hub/summary` to corgi-butt. See `PLAN.md`.
+Step 6: change 2 (`GET /api/hub/summary` in corgi-butt) is written but not yet built, tested or confirmed pushed. Then change 3: the hub calls it and replaces the working test card. See `PLAN.md`.
 
 ## Where things are
 

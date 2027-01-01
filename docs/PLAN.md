@@ -39,7 +39,7 @@ A hub for one user: one core with many front doors, growing into a customized ag
 | 4. Sign-in (password plus authenticator, owner only) | Done |
 | 5. Module contract, registry, test cards | Done |
 | 6. Chore summary from corgi-butt | Done |
-| 7. Finish the Ferb web app (run tests, walk through logging) | Next |
+| 7. Finish the Ferb web app (run tests, walk through logging) | Deployed; live sign-in and logging test open |
 | 8. Habit summary from Ferb | Not started |
 | 9. Home screen: brief, cards (attention first), search, phone install | Not started |
 | 10. Security check (signed out, wrong permissions) | Not started |

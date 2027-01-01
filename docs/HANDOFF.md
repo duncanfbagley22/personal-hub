@@ -10,7 +10,7 @@ Update at the end of every session.
 
 ## Next
 
-Step 6: change 2 (`GET /api/hub/summary` in corgi-butt) is written but not yet built, tested or confirmed pushed. Then change 3: the hub calls it and replaces the working test card. See `PLAN.md`.
+Step 6: changes 2 and 3 are written. The hub now calls corgi-butt through `src/lib/modules/call.ts`. Delete `src/lib/modules/fakes.ts`, then build, compare the card with corgi-butt, and push. Step 6 is done when the numbers match.
 
 ## Where things are
 
@@ -18,4 +18,4 @@ Step 6: change 2 (`GET /api/hub/summary` in corgi-butt) is written but not yet b
 - corgi-butt: `~/Desktop/Projects/corgi-butt` (Next.js 15). See its `PROJECT_MAP.md`.
 - Ferb web app: under `~/Desktop/Projects/ios/Ferb/web`, data in the `ferb` schema. See its `PROJECT_MAP.md`.
 - Hub env vars (local `.env.local` and Vercel): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `HUB_OWNER_ID`.
-- Temporary: `src/lib/modules/fakes.ts`, to remove as real modules arrive.
+- `src/lib/modules/fakes.ts` is no longer used; delete it.

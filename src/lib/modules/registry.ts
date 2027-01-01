@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { fakeModules } from "./fakes";
+import { callModule } from "./call";
+import { CONTRACT_VERSION } from "./contract";
 
 export type Permission = "home" | "ai";
 
@@ -11,7 +12,25 @@ export type ModuleEntry = {
   getSummary?: (supabase: SupabaseClient) => Promise<unknown>;
 };
 
-export const registry: readonly ModuleEntry[] = [...fakeModules];
+const CORGI_BUTT = "https://corgi-butt.vercel.app";
+
+export const registry: readonly ModuleEntry[] = [
+  {
+    manifest: {
+      id: "chores",
+      name: "Chores",
+      icon: "🧹",
+      color: "#2f855a",
+      type: "tracker",
+      url: CORGI_BUTT,
+      privacy: "local-only",
+      contractVersion: CONTRACT_VERSION,
+    },
+    allow: ["home"],
+    getSummary: (supabase) =>
+      callModule(supabase, `${CORGI_BUTT}/api/hub/summary`),
+  },
+];
 
 export function can(entry: ModuleEntry, permission: Permission) {
   return entry.allow.includes(permission);
